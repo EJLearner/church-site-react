@@ -26,6 +26,7 @@ import SavedRegistrationsAdmin from './SavedRegistrationsAdmin';
 import SermonAdmin from './SermonAdmin';
 import SubscribedEmailsAdmin from './SubscribedEmailsAdmin';
 import SundaySchoolAdmin from './SundaySchoolAdmin';
+import SundaySchoolCheckInAdmin from './SundaySchoolCheckInAdmin';
 import VersesAdmin from './VersesAdmin';
 const provider = new GoogleAuthProvider();
 const auth = getAuth();
@@ -273,6 +274,10 @@ class Admin extends Component {
                 <SundaySchoolAdmin onKioskModeChange={this.setKioskMode} />
               }
               path={routePaths.ADMIN_SUNDAY_SCHOOL}
+            />
+            <Route
+              element={<SundaySchoolCheckInAdmin />}
+              path={routePaths.ADMIN_SUNDAY_SCHOOL_CHECKIN}
             />
           </Routes>
         </div>

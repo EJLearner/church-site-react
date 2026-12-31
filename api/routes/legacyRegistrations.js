@@ -31,14 +31,19 @@ try {
 const router = express.Router();
 
 // GET /api/legacy-registrations
-router.get('/', requireAuth, requireGroup('admins'), (req, res) => {
-  if (!legacyEntries) {
-    return res
-      .status(503)
-      .json({error: 'Legacy registration data not available.'});
-  }
+router.get(
+  '/',
+  requireAuth,
+  requireGroup('admins', 'sundaySchoolAdmin'),
+  (req, res) => {
+    if (!legacyEntries) {
+      return res
+        .status(503)
+        .json({error: 'Legacy registration data not available.'});
+    }
 
-  res.json(legacyEntries);
-});
+    res.json(legacyEntries);
+  },
+);
 
 module.exports = router;

@@ -20,6 +20,7 @@ const ADMIN_PATHS = {
   ADMIN_SAVED_REGISTRATIONS: `saved-registrations`,
   ADMIN_SERMONS: `sermons`,
   ADMIN_SUNDAY_SCHOOL: `sunday-school`,
+  ADMIN_SUNDAY_SCHOOL_CHECKIN: `sunday-school-checkin`,
   ADMIN_VBS: `vbs`,
   ADMIN_VERSES: `verses`,
 };

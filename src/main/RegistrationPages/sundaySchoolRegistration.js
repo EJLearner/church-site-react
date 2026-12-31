@@ -2,6 +2,10 @@
 // school year (e.g. sundaySchoolRegistrations/2026-2027/<push id>)
 export const SUNDAY_SCHOOL_REF_NAME = 'sundaySchoolRegistrations';
 
+// Firebase path for check in/out times, split by day and keyed by
+// registration id (e.g. ssLogbook/2026-10-25/<registration id>)
+export const SS_LOGBOOK_REF_NAME = 'ssLogbook';
+
 // Month the new school year starts in (0-based, so 7 is August)
 const SCHOOL_YEAR_START_MONTH = 7;
 
@@ -69,7 +73,7 @@ const EMAIL_FIELDS = [
 const pad = (number) => String(number).padStart(2, '0');
 
 // Formats a date as yyyy-mm-dd in local time, the format date inputs use
-const toDateInputValue = (date) =>
+export const toDateInputValue = (date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
 const isBlank = (value) => !value?.trim();

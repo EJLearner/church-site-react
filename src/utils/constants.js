@@ -10,6 +10,10 @@ const ADMIN_PAGE_CONFIG = {
   meditations: {text: 'Meditations Update', path: 'meditations'},
   verses: {text: 'Verses Update', path: 'verses'},
   sundaySchool: {text: 'Sunday School Registration', path: 'sunday-school'},
+  sundaySchoolCheckIn: {
+    text: 'Sunday School Check In/Out',
+    path: 'sunday-school-checkin',
+  },
   savedRegistrations: {
     text: 'Saved Registrations',
     path: 'saved-registrations',
@@ -25,6 +29,12 @@ const GROUP_PAGES = {
     'meditations',
     'verses',
     'sundaySchool',
+    'sundaySchoolCheckIn',
+    'savedRegistrations',
+  ],
+  sundaySchoolAdmin: [
+    'sundaySchool',
+    'sundaySchoolCheckIn',
     'savedRegistrations',
   ],
   contentAdmin: ['sermons', 'meditations', 'verses'],
