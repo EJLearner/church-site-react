@@ -1,0 +1,4 @@
+# Local only: plain HTTP. Firebase sign-in allows http on localhost.
+http://localhost {
+	reverse_proxy church-web:80
+}
