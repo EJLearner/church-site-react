@@ -1,0 +1,16 @@
+.git
+.github
+.claude
+.vscode
+.husky
+node_modules
+dist
+coverage
+notes
+api
+data
+backups
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*

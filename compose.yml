@@ -1,0 +1,71 @@
+name: church-site
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+        VITE_FIREBASE_DATABASE_URL: ${VITE_FIREBASE_DATABASE_URL:-}
+        VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID:-}
+        VITE_FIREBASE_STORAGE_BUCKET: ${VITE_FIREBASE_STORAGE_BUCKET:-}
+        VITE_FIREBASE_MESSAGING_SENDER_ID: ${VITE_FIREBASE_MESSAGING_SENDER_ID:-}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      default:
+      web:
+        # Unique name, since other projects can share this network
+        aliases: [church-web]
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/']
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      start_interval: 1s
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    init: true
+    # Must be able to write ./data and read the service account key
+    user: '${APP_UID:-1000}:${APP_GID:-1000}'
+    environment:
+      PORT: 3000
+      DB_PATH: /app/data/church.db
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase_service_account
+      FIREBASE_DATABASE_URL: ${VITE_FIREBASE_DATABASE_URL:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+    secrets:
+      - firebase_service_account
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+        bind:
+          create_host_path: false
+    networks:
+      default:
+        aliases: [church-api]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/sermons').then((res) => process.exit(res.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      start_interval: 1s
+
+secrets:
+  firebase_service_account:
+    file: ${FIREBASE_SERVICE_ACCOUNT_FILE:?Set FIREBASE_SERVICE_ACCOUNT_FILE in .env}
+
+networks:
+  # Shared with Caddy. Create it once with: docker network create web
+  web:
+    external: true

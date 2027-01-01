@@ -5,13 +5,22 @@ import {initializeApp} from 'firebase/app';
 import 'firebase/auth';
 import 'firebase/database';
 
+// Set at build time (see .env.example). The fallbacks keep builds without a
+// .env file working. These values are public, not secrets.
 const firebaseApp = initializeApp({
-  apiKey: 'AIzaSyAzTR9pqe-BTlPl_NrZLN6YqqyNxoLvtos',
-  authDomain: 'ct-data-773e4.firebaseapp.com',
-  databaseURL: 'https://ct-data-773e4.firebaseio.com',
-  projectId: 'ct-data-773e4',
-  storageBucket: '',
-  messagingSenderId: '127519582002',
+  apiKey:
+    import.meta.env.VITE_FIREBASE_API_KEY ||
+    'AIzaSyAzTR9pqe-BTlPl_NrZLN6YqqyNxoLvtos',
+  authDomain:
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ||
+    'ct-data-773e4.firebaseapp.com',
+  databaseURL:
+    import.meta.env.VITE_FIREBASE_DATABASE_URL ||
+    'https://ct-data-773e4.firebaseio.com',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'ct-data-773e4',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId:
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '127519582002',
 });
 
 export default firebaseApp;
