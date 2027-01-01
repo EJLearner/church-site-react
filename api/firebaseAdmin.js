@@ -35,8 +35,8 @@ async function requireAuth(req, res, next) {
 
 // Reads one Realtime Database value through the REST API, as the signed-in
 // user (so the database rules apply). Resolves to null when the rules deny
-// the read. admin.database() is not used because its service account token
-// request needs fetch/Headers, which the server's Node 16 does not have.
+// the read. admin.database() is not used because it reads as the service
+// account, which bypasses those rules.
 function readDatabaseValue(path, idToken) {
   const url = `${DATABASE_URL}/${path}.json?auth=${encodeURIComponent(idToken)}`;
 

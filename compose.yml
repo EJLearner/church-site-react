@@ -2,6 +2,7 @@ name: church-site
 
 services:
   web:
+    image: ghcr.io/ejlearner/church-site-web:${IMAGE_TAG:-latest}
     build:
       context: .
       args:
@@ -28,6 +29,7 @@ services:
       start_interval: 1s
 
   api:
+    image: ghcr.io/ejlearner/church-site-api:${IMAGE_TAG:-latest}
     build: ./api
     restart: unless-stopped
     init: true

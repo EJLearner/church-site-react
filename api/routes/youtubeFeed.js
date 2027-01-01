@@ -19,7 +19,7 @@ let cache = null;
 const router = express.Router();
 
 // Fetches a URL and parses the response body as JSON.
-// Uses the built-in https module since this server runs on Node 16.
+// Uses the built-in https module.
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
     https
